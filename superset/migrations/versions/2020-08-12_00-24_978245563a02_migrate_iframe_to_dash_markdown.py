@@ -25,6 +25,7 @@ Create Date: 2020-08-12 00:24:39.617899
 import logging
 import uuid
 from collections import defaultdict
+from typing import Any
 
 from alembic import op
 from sqlalchemy import Column, ForeignKey, Integer, String, Table, Text
@@ -74,7 +75,9 @@ class Dashboard(Base):
     slices = relationship("Slice", secondary=dashboard_slices, backref="dashboards")
 
 
-def create_new_markdown_component(chart_position, url):
+def create_new_markdown_component(
+    chart_position: dict[str, Any], url: str
+) -> dict[str, Any]:
     return {
         "type": "MARKDOWN",
         "id": f"MARKDOWN-{uuid.uuid4().hex[:8]}",
